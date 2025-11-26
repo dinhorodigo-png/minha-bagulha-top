@@ -1,0 +1,191 @@
+dna-da-madeira/
+├── index.html
+├── style.css
+├── script.js
+├── assets/
+│   └── logo.png
+├── charts/
+│   └── chart.js (biblioteca do Chart.js)
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Estudo sobre o DNA da madeira e suas aplicações científicas">
+   <title>DNA da Madeira</title>
+   <link rel="stylesheet" href="style.css">
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Biblioteca para gráficos -->
+</head>
+<body>
+   <header>
+       <div class="container">
+           <h1>DNA da Madeira</h1>
+           <img src="assets/logo.png" alt="Logo DNA Madeira" id="logo">
+       </div>
+   </header>
+
+
+   <main>
+       <section id="intro">
+           <h2>O que é o DNA da Madeira?</h2>
+           <p>A madeira é um material biológico complexo que contém informações genéticas que influenciam suas propriedades mecânicas, químicas e térmicas. Estudar o "DNA" da madeira ajuda a entender melhor suas características e como ela pode ser utilizada de forma mais eficiente em diversas indústrias.</p>
+       </section>
+
+
+       <section id="study">
+           <h2>Estudo sobre o DNA da Madeira</h2>
+           <p>Pesquisadores têm descoberto formas de mapear os componentes genéticos da madeira para aprimorar o cultivo de árvores e otimizar a produção de madeira. O estudo revelou que o DNA das árvores influencia diretamente a densidade, a resistência e a durabilidade da madeira.</p>
+       </section>
+
+
+       <section id="chart-section">
+           <h2>Gráfico de Propriedades da Madeira</h2>
+           <canvas id="woodDNAChart" width="400" height="200"></canvas>
+       </section>
+
+
+       <section id="more-info">
+           <h2>Saiba mais</h2>
+           <ul>
+               <li><a href="#">Artigo 1: Estudo Genético da Madeira</a></li>
+               <li><a href="#">Artigo 2: Como o DNA Afeta a Densidade da Madeira</a></li>
+               <li><a href="#">Artigo 3: Aplicações Industriais</a></li>
+           </ul>
+       </section>
+   </main>
+
+
+   <footer>
+       <p>&copy; 2025 DNA da Madeira - Todos os direitos reservados.</p>
+   </footer>
+
+
+   <script src="script.js"></script>
+</body>
+</html>
+
+
+/* Reset de margens e padding */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+
+/* Corpo */
+body {
+   font-family: 'Arial', sans-serif;
+   background-color: #f4f4f4;
+   color: #333;
+   line-height: 1.6;
+}
+
+
+/* Cabeçalho */
+header {
+   background-color: #2a6d5f;
+   color: white;
+   padding: 20px 0;
+   text-align: center;
+}
+
+
+header h1 {
+   font-size: 2.5rem;
+}
+
+
+#logo {
+   width: 100px;
+   margin-top: 10px;
+}
+
+
+/* Container */
+.container {
+   width: 80%;
+   margin: 0 auto;
+}
+
+
+/* Seções */
+section {
+   margin: 30px 0;
+}
+
+
+#intro h2,
+#study h2,
+#more-info h2 {
+   font-size: 1.8rem;
+   margin-bottom: 10px;
+}
+
+
+#more-info ul {
+   list-style-type: none;
+}
+
+
+#more-info li {
+   margin: 5px 0;
+}
+
+
+#more-info a {
+   color: #2a6d5f;
+   text-decoration: none;
+}
+
+
+#more-info a:hover {
+   text-decoration: underline;
+}
+
+
+/* Rodapé */
+footer {
+   background-color: #2a6d5f;
+   color: white;
+   text-align: center;
+   padding: 10px 0;
+}
+
+
+// Dados simulados sobre propriedades da madeira
+const data = {
+   labels: ['Densidade', 'Resistência', 'Durabilidade', 'Flexibilidade'],
+   datasets: [{
+       label: 'Propriedades da Madeira',
+       data: [7, 5, 8, 6],  // Valores simulados para o gráfico
+       backgroundColor: 'rgba(42, 109, 95, 0.2)',
+       borderColor: 'rgba(42, 109, 95, 1)',
+       borderWidth: 1
+   }]
+};
+
+
+// Configuração do gráfico
+const config = {
+   type: 'bar', // Tipo de gráfico
+   data: data,
+   options: {
+       responsive: true,
+       scales: {
+           y: {
+               beginAtZero: true
+           }
+       }
+   }
+};
+
+
+// Criando o gráfico
+const ctx = document.getElementById('woodDNAChart').getContext('2d');
+const woodDNAChart = new Chart(ctx, config);
+
+
+
